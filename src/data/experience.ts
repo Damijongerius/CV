@@ -22,7 +22,7 @@ export const experienceData: ExperienceItem[] = [
     {
         id: "1",
         slug: "kaliber",
-        dateRange: "2026/February - Present",
+        dateRange: "2026/February - 2026/July",
         title: "AI Intern",
         subtitle: "Kaliber (Utrecht)",
         shortDescription:
