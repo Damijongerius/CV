@@ -60,14 +60,28 @@ export default function HeroSection() {
                                 stack with strong backend expertise and hands-on full-stack and AI experience.
                             </p>
 
-                            <a
-                                href="Damiano Jongerius.pdf"
-                                download
-                                className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 inline-flex items-center justify-center gap-3 w-64 py-3 bg-blue-500 text-white font-semibold rounded-lg border-2 border-blue-500 hover:bg-transparent hover:text-blue-500 transition-all duration-300"
-                            >
-                                <img src="icons/download.svg" alt="Download icon" className="w-5 h-5" />
-                                <span>Download CV</span>
-                            </a>
+                            {/* CV downloads: English and Dutch */}
+                            <div className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 w-64 space-y-1.5">
+                                <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Download CV</p>
+                                <div className="flex gap-2">
+                                    {[
+                                        { href: "Damiano Jongerius.pdf", lang: "en", label: "English" },
+                                        { href: "Damiano Jongerius - NL.pdf", lang: "nl", label: "Nederlands" },
+                                    ].map((cv) => (
+                                        <a
+                                            key={cv.lang}
+                                            href={cv.href}
+                                            hrefLang={cv.lang}
+                                            download
+                                            title={`Download CV (${cv.lang.toUpperCase()})`}
+                                            className="flex-1 inline-flex items-center justify-center gap-2 py-3 bg-blue-500 text-white text-sm font-semibold rounded-lg border-2 border-blue-500 hover:bg-transparent hover:text-blue-500 transition-all duration-300"
+                                        >
+                                            <img src="icons/download.svg" alt="" className="w-4 h-4" />
+                                            <span>{cv.label}</span>
+                                        </a>
+                                    ))}
+                                </div>
+                            </div>
                         </div>
                     </PersonalCard>
                 </div>
